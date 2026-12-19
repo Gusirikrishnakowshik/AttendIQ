@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AttendIQ | Intelligent Attendance System</title>
+
+<style>
+:root {
+    --bg: #080e20;
+    --panel: #111c35;
+    --cyan: #42e8ed;
+    --purple: #a78bfa;
+    --white: #f4f7ff;
+    --muted: #aab6d3;
+    --green: #50e3a4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top right, #192b53, transparent 40%),
+        linear-gradient(135deg, #080e20, #10152d);
+    color: var(--white);
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    color: var(--cyan);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+main {
+    min-height: calc(100vh - 85px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 6%;
+}
+
+.hero {
+    text-align: center;
+    max-width: 850px;
+    margin-bottom: 45px;
+    animation: appear 0.8s ease;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 17px;
+    border: 1px solid #42e8ed55;
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 100px);
+    letter-spacing: 5px;
+    color: var(--cyan);
+    text-shadow: 0 0 35px #42e8ed45;
+}
+
+.tagline {
+    font-size: clamp(17px, 3vw, 25px);
+    margin-top: 12px;
+    color: var(--white);
+    letter-spacing: 3px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 22px;
+    line-height: 1.8;
+}
+
+.menu {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.menu button {
+    background: #111c35cc;
+    color: var(--white);
+    border: 1px solid #42e8ed35;
+    padding: 20px 10px;
+    border-radius: 13px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu button:hover {
+    background: #1c3155;
+    border-color: var(--cyan);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #42e8ed15;
+}
+
+.menu button span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 12px;
+    color: #7887a8;
+}
+
+/* INTERACTIVE CONTENT WINDOW */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #050914f5;
+    z-index: 10;
+    overflow-y: auto;
+    padding: 30px 15px;
+}
+
+.modal.active {
+    display: block;
+    animation: appear 0.3s ease;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 1050px;
+    margin: 20px auto;
+    background: #101a32;
+    border: 1px solid #42e8ed45;
+    border-radius: 20px;
+    padding: 35px;
+    min-height: 400px;
+    box-shadow: 0 0 60px #42e8ed10;
+}
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #ffffff20;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.modal-top h2 {
+    color: var(--cyan);
+    font-size: 27px;
+}
+
+.close-btn {
+    background: #253453;
+    border: 1px solid #ffffff30;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+
+.close-btn:hover {
+    background: #384b70;
+}
+
+.content h3 {
+    color: var(--purple);
+    margin: 25px 0 12px;
+}
+
+.content p, .content li {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.content ul {
+    padding-left: 22px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card {
+    background: #1a2947;
+    border: 1px solid #ffffff15;
+    padding: 20px;
+    border-radius: 13px;
+}
+
+.card h3 {
+    color: var(--cyan);
+    margin: 0 0 10px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.action-btn {
+    background: linear-gradient(120deg, #42e8ed, #8b7cf6);
+    color: #07101e;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin: 8px 5px 8px 0;
+}
+
+.action-btn:hover {
+    filter: brightness(1.15);
+}
+
+.secondary-btn {
+    background: #253453;
+    color: white;
+    border: 1px solid #42e8ed55;
+    padding: 11px 18px;
+    border-radius: 8px;
+    margin: 5px;
+}
+
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.flow-box {
+    background: #1c3155;
+    border: 1px solid var(--cyan);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    min-width: 130px;
+    color: white;
+}
+
+.arrow {
+    color: var(--cyan);
+    font-size: 25px;
+}
+
+.diagram {
+    background: #0a142a;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #ffffff20;
+    margin: 20px 0;
+}
+
+.diagram-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.diagram-box {
+    background: #1b3155;
+    border: 1px solid var(--purple);
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+    flex: 1;
+    min-width: 140px;
+}
+
+.diagram-arrow {
+    text-align: center;
+    color: var(--cyan);
+    font-size: 25px;
+}
+
+.note {
+    background: #172844;
+    border-left: 4px solid var(--cyan);
+    padding: 15px;
+    margin: 18px 0;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    background: #0a142a;
+    border: 1px solid #526486;
+    border-radius: 8px;
+    color: white;
+}
+
+label {
+    color: var(--muted);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+}
+
+th, td {
+    border: 1px solid #344666;
+    padding: 12px;
+    text-align: left;
+    color: var(--muted);
+}
+
+th {
+    background: #1b3155;
+    color: var(--cyan);
+}
+
+.status {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.scanner {
+    width: 190px;
+    height: 190px;
+    margin: 25px auto;
+    border: 2px solid var(--cyan);
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0a142a;
+}
+
+.scanner::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--cyan);
+    box-shadow: 0 0 20px var(--cyan);
+    animation: scan 2s linear infinite;
+}
+
+.face {
+    font-size: 85px;
+}
+
+@keyframes scan {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 700px) {
+    .menu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+
+    .header-label {
+        display: none;
+    }
+}
+
+@media(max-width: 380px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AttendIQ</div>
+    <div class="header-label">INTELLIGENT CAMPUS ATTENDANCE</div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="badge">SMART CAMPUS TECHNOLOGY</div>
+
+        <h1>AttendIQ</h1>
+
+        <div class="tagline">Recognize. Record. Manage.</div>
+
+        <p>
+            Intelligent Face Recognition Based<br>
+            College Attendance Management System
+        </p>
+    </section>
+
+    <section class="menu">
+
+        <button onclick="openPage('problem')">
+            <span>⚠️</span>Problem
+        </button>
+
+        <button onclick="openPage('solution')">
+            <span>💡</span>Solution
+        </button>
+
+        <button onclick="openPage('attendance')">
+            <span>📸</span>Take Attendance
+        </button>
+
+        <button onclick="openPage('dashboards')">
+            <span>📊</span>Dashboards
+        </button>
+
+        <button onclick="openPage('architecture')">
+            <span>🏗️</span>Architecture
+        </button>
+
+        <button onclick="openPage('reports')">
+            <span>📁</span>Reports
+        </button>
+
+        <button onclick="openPage('security')">
+            <span>🔐</span>Security
+        </button>
+
+        <button onclick="openPage('about')">
+            <span>🎓</span>About
+        </button>
+
+    </section>
+
+    <div class="footer">
+        A SMARTER APPROACH TO CAMPUS ATTENDANCE
+    </div>
+
+</main>
+
+<!-- HIDDEN CONTENT WINDOW -->
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+
+        <div class="modal-top">
+            <h2 id="modalTitle">AttendIQ</h2>
+            <button class="close-btn" onclick="closePage()">✕ Close</button>
+        </div>
+
+        <div class="content" id="modalBody"></div>
+
+    </div>
+</div>
+
+<script>
+
+const pages = {
+
+problem: `
+<h3>The Existing Challenge</h3>
+
+<p>
+Traditional attendance systems often depend on manual roll calls,
+paper registers or disconnected digital records.
+These approaches can consume classroom time and make
+attendance management difficult.
+</p>
+
+<div class="cards">
+    <div class="card">
+        <h3>⏳ Time Consumption</h3>
+        <p>Manual attendance can interrupt teaching and learning.</p>
+    </div>
+
+    <div class="card">
+        <h3>📝 Human Errors</h3>
+        <p>Manual entries may contain mistakes or omissions.</p>
+    </div>
+
+    <div class="card">
+        <h3>📂 Record Management</h3>
+        <p>Maintaining and retrieving historical records can be difficult.</p>
+    </div>
+
+    <div class="card">
+        <h3>🔍 Limited Visibility</h3>
+        <p>Different academic roles need different levels of attendance information.</p>
+    </div>
+</div>
+
+<div class="note">
+AttendIQ proposes a centralized, role-aware approach to
+improve attendance recording and academic monitoring.
+</div>
+`,
+
+solution: `
+<h3>Introducing AttendIQ</h3>
+
+<p>
+AttendIQ is a proposed intelligent attendance management
+architecture designed for higher-education institutions.
+It combines two attendance methods with role-based dashboards
+and centralized reporting.
+</p>
+
+<div class="cards">
+    <div class="card">
+        <h3>📸 Face Recognition</h3>
+        <p>Identifies candidate students from classroom camera images
+        for teacher review.</p>
+    </div>
+
+    <div class="card">
+        <h3>🔎 Individual Search</h3>
+        <p>Allows authorized teachers to find students by name
+        or roll number within their assigned section.</p>
+    </div>
+
+    <div class="card">
+        <h3>📊 Role-Based Dashboards</h3>
+        <p>Provides appropriate attendance information to each academic role.</p>
+    </div>
+
+    <div class="card">
+        <h3>🗂️ Centralized Records</h3>
+        <p>Maintains attendance history and supports structured reporting.</p>
+    </div>
+</div>
+
+<h3>Core Objective</h3>
+<p>
+To propose a structured, transparent and efficient attendance
+management system while maintaining teacher oversight,
+access control and responsible handling of biometric information.
+</p>
+`,
+
+attendance: `
+<h3>Two Ways to Record Attendance</h3>
+
+<p>Select an attendance method to explore its workflow.</p>
+
+<div class="cards">
+    <div class="card">
+        <h3>📸 Face Recognition</h3>
+        <p>Classroom-based group attendance using candidate
+        face matching and teacher confirmation.</p>
+        <button class="action-btn" onclick="openPage('face')">
+            Explore Face Recognition
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>🔎 Individual Attendance</h3>
+        <p>Search for a student by name or roll number
+        within the assigned section.</p>
+        <button class="action-btn" onclick="openPage('individual')">
+            Explore Individual Attendance
+        </button>
+    </div>
+</div>
+`,
+
+face: `
+<h3>Group Attendance – Face Recognition</h3>
+
+<p>
+The proposed workflow uses face recognition to suggest
+student identities. The teacher reviews the candidates
+and confirms the attendance before records are saved.
+</p>
+
+<div class="scanner">
+    <div class="face">👤</div>
+</div>
+
+<div class="note">
+Illustrative scanner simulation only. This presentation
+does not access a real camera or perform actual face recognition.
+</div>
+
+<div class="flow">
+    <div class="flow-box">Select Section<br>and Period</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Capture<br>Classroom Image</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Candidate<br>Matching</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Teacher<br>Review</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Confirm and<br>Save</div>
+</div>
+
+<h3>Illustrative Candidate Results</h3>
+
+<table>
+<tr>
+    <th>Student</th>
+    <th>Roll Number</th>
+    <th>Suggested Result</th>
+</tr>
+<tr>
+    <td>Student A</td>
+    <td>24A31A4401</td>
+    <td>Candidate Match</td>
+</tr>
+<tr>
+    <td>Student B</td>
+    <td>24A31A4402</td>
+    <td>Candidate Match</td>
+</tr>
+<tr>
+    <td>Unknown Face</td>
+    <td>—</td>
+    <td>Needs Review</td>
+</tr>
+</table>
+
+<button class="action-btn" onclick="openPage('faceflow')">
+    View Detailed Flowchart
+</button>
+
+<h3>Important Principle</h3>
+<p>
+An uncertain face must not be automatically assigned to a student.
+Teacher verification is required before attendance is finalized.
+</p>
+`,
+
+faceflow: `
+<h3>Face Recognition – Detailed Workflow</h3>
+
+<div class="diagram">
+    <div class="diagram-row">
+        <div class="diagram-box">Teacher Login</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Select Assigned Section</div>
+        <div class="diagram-box">Select Subject and Period</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Classroom Image Capture</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Face Detection</div>
+        <div class="diagram-box">Candidate Matching</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Teacher Reviews Candidates</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Confirm / Correct / Reject</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Central Attendance Database</div>
+    </div>
+</div>
+
+<div class="note">
+Unknown or ambiguous faces remain unassigned until reviewed.
+A camera snapshot alone does not establish continuous presence
+throughout an entire class period.
+</div>
+`,
+
+individual: `
+<h3>Individual Attendance – Search-Based Method</h3>
+
+<p>
+An authorized teacher can search for a student by name
+or roll number within a particular assigned section.
+</p>
+
+<label>Select Section</label>
+<select id="section">
+    <option value="CSE-DS-A">CSE (DS) – Section A</option>
+    <option value="CSE-DS-B">CSE (DS) – Section B</option>
+</select>
+
+<label>Search by Name or Roll Number</label>
+<input type="text" id="studentSearch"
+placeholder="Enter student name or roll number">
+
+<button class="action-btn" onclick="searchStudent()">
+    Search Student
+</button>
+
+<div id="searchResults"></div>
+
+<div class="note">
+The real system must enforce section-level access on the backend,
+not merely filter results in the interface.
+</div>
+
+<button class="secondary-btn" onclick="openPage('individualflow')">
+    View Workflow
+</button>
+`,
+
+individualflow: `
+<h3>Individual Attendance – Workflow</h3>
+
+<div class="flow">
+    <div class="flow-box">Teacher Login</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Select Assigned Section</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Search Name / Roll Number</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Select Student</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Confirm Attendance</div>
+    <div class="arrow">→</div>
+    <div class="flow-box">Save Record</div>
+</div>
+
+<h3>Section-Level Restriction</h3>
+
+<p>
+Search results must only contain students belonging to
+the teacher's assigned section. A teacher must not be
+able to select students from another section.
+</p>
+
+<div class="note">
+Both face-recognition and individual-search attendance
+must be saved in the same centralized attendance database.
+The attendance method should be recorded for auditing.
+</div>
+`,
+
+dashboards: `
+<h3>Role-Based Dashboards</h3>
+
+<p>
+AttendIQ proposes four dashboard levels with different
+permissions and visibility.
+</p>
+
+<div class="cards">
+    <div class="card">
+        <h3>👨‍🏫 Teacher</h3>
+        <p>Assigned subjects, periods, attendance and class records.</p>
+        <button class="action-btn" onclick="openPage('teacher')">Explore</button>
+    </div>
+
+    <div class="card">
+        <h3>🎓 Class Teacher</h3>
+        <p>Whole assigned section and subject-wise attendance history.</p>
+        <button class="action-btn" onclick="openPage('classteacher')">Explore</button>
+    </div>
+
+    <div class="card">
+        <h3>🏢 HOD</h3>
+        <p>Department-wide read-only academic attendance overview.</p>
+        <button class="action-btn" onclick="openPage('hod')">Explore</button>
+    </div>
+
+    <div class="card">
+        <h3>🏛️ College Admin</h3>
+        <p>Institution-wide administrative visibility and management.</p>
+        <button class="action-btn" onclick="openPage('admin')">Explore</button>
+    </div>
+</div>
+`,
+
+teacher: `
+<h3>Teacher Dashboard</h3>
+
+<div class="cards">
+    <div class="card"><h3>Assigned Classes</h3><p>Only allocated sections and subjects.</p></div>
+    <div class="card"><h3>Timetable</h3><p>Daily class and period information.</p></div>
+    <div class="card"><h3>Attendance</h3><p>Face recognition and individual search.</p></div>
+    <div class="card"><h3>Records</h3><p>View and export permitted attendance records.</p></div>
+</div>
+
+<h3>Teacher Responsibilities</h3>
+<ul>
+    <li>Select the assigned section, subject and period.</li>
+    <li>Take attendance using either available method.</li>
+    <li>Review candidate matches and confirm results.</li>
+    <li>View attendance for permitted classes.</li>
+</ul>
+
+<div class="note">Teachers can only access classes and subjects assigned to them.</div>
+`,
+
+classteacher: `
+<h3>Class Teacher Dashboard</h3>
+
+<div class="cards">
+    <div class="card"><h3>Section Overview</h3><p>Monitor the entire assigned section.</p></div>
+    <div class="card"><h3>Subject-Wise Records</h3><p>Compare attendance across subjects and periods.</p></div>
+    <div class="card"><h3>Absentee Details</h3><p>Review students marked absent.</p></div>
+    <div class="card"><h3>Low Attendance</h3><p>Identify students requiring attention.</p></div>
+</div>
+
+<h3>Purpose</h3>
+<p>
+The class teacher receives a consolidated view of the
+assigned section without needing to access unrelated sections.
+</p>
+`,
+
+hod: `
+<h3>HOD Dashboard</h3>
+
+<div class="cards">
+    <div class="card"><h3>Department Overview</h3><p>Monitor all department sections.</p></div>
+    <div class="card"><h3>Academic Years</h3><p>Compare attendance across academic years.</p></div>
+    <div class="card"><h3>Class Teacher Records</h3><p>Review section-level reports.</p></div>
+    <div class="card"><h3>Read-Only Access</h3><p>Monitor without directly marking attendance.</p></div>
+</div>
+
+<h3>Example Department Structure</h3>
+<div class="flow">
+    <div class="flow-box">Academic Year 1</div>
+    <div class="flow-box">Academic Year 2</div>
+    <div class="flow-box">Academic Year 3</div>
+    <div class="flow-box">Academic Year 4</div>
+</div>
+
+<p>
+With three sections in each of four academic years,
+the department view can cover twelve class groups.
+</p>
+
+<div class="note">
+The HOD dashboard is intended for department-wide monitoring
+and read-only review of class teacher records.
+</div>
+`,
+
+admin: `
+<h3>College Admin Dashboard</h3>
+
+<div class="cards">
+    <div class="card"><h3>Institution Overview</h3><p>View attendance across departments.</p></div>
+    <div class="card"><h3>Department Management</h3><p>Manage institutional structures and access.</p></div>
+    <div class="card"><h3>Academic Records</h3><p>Review institution-level reports.</p></div>
+    <div class="card"><h3>User Administration</h3><p>Manage authorized roles and accounts.</p></div>
+</div>
+
+<h3>Administrative Scope</h3>
+<p>
+The college administrator has institution-wide visibility
+subject to authorization policies and institutional rules.
+</p>
+`,
+
+architecture: `
+<h3>AttendIQ – Proposed System Architecture</h3>
+
+<p>
+The architecture connects users, attendance methods,
+application services and centralized data storage.
+</p>
+
+<div class="diagram">
+
+    <div class="diagram-row">
+        <div class="diagram-box">Teacher</div>
+        <div class="diagram-box">Class Teacher</div>
+        <div class="diagram-box">HOD</div>
+        <div class="diagram-box">College Admin</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Web Application / User Interface</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Authentication and Role Authorization</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Face Recognition Service</div>
+        <div class="diagram-box">Individual Search Service</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Teacher Review and Confirmation</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Centralized Database</div>
+    </div>
+
+    <div class="diagram-arrow">↓</div>
+
+    <div class="diagram-row">
+        <div class="diagram-box">Reports and Dashboards</div>
+    </div>
+
+</div>
+
+<div class="note">
+This is a proposed architecture diagram, not a representation
+of a deployed or validated application.
+</div>
+`,
+
+reports: `
+<h3>Centralized Attendance Reports</h3>
+
+<p>
+Both attendance methods contribute to the same centralized
+attendance record structure.
+</p>
+
+<div class="cards">
+    <div class="card"><h3>📅 Date-Wise</h3><p>Retrieve records for a selected date.</p></div>
+    <div class="card"><h3>📚 Subject-Wise</h3><p>Review records by subject and period.</p></div>
+    <div class="card"><h3>👥 Student-Wise</h3><p>View individual attendance history.</p></div>
+    <div class="card"><h3>📊 Section-Wise</h3><p>Generate reports for an entire section.</p></div>
+</div>
+
+<h3>Report Structure</h3>
+
+<table>
+<tr><th>Field</th><th>Purpose</th></tr>
+<tr><td>Student ID</td><td>Unique student identification</td></tr>
+<tr><td>Roll Number</td><td>Official roster ordering</td></tr>
+<tr><td>Date</td><td>Attendance date</td></tr>
+<tr><td>Subject and Period</td><td>Class identification</td></tr>
+<tr><td>Status</td><td>Present or absent</td></tr>
+<tr><td>Attendance Method</td><td>Face recognition or individual search</td></tr>
+<tr><td>Confirmed By</td><td>Teacher who finalized the record</td></tr>
+</table>
+
+<h3>Important Reporting Rule</h3>
+<p>
+Reports should include every enrolled student, including absentees,
+exactly once, in official class roster order—not in face-detection
+or attendance-entry order.
+</p>
+
+<div class="note">
+Historical roster snapshots help preserve correct ordering
+when student records or class membership later change.
+</div>
+`,
+
+security: `
+<h3>Security and Responsible Design</h3>
+
+<div class="cards">
+    <div class="card">
+        <h3>🔐 Role-Based Access</h3>
+        <p>Backend authorization must restrict access according to role and assigned scope.</p>
+    </div>
+
+    <div class="card">
+        <h3>🛡️ Data Protection</h3>
+        <p>Protect student records and biometric templates using appropriate safeguards.</p>
+    </div>
+
+    <div class="card">
+        <h3>👨‍🏫 Human Verification</h3>
+        <p>Teacher review must finalize attendance rather than automatic acceptance of uncertain matches.</p>
+    </div>
+
+    <div class="card">
+        <h3>🗑️ Retention Policy</h3>
+        <p>Define how long biometric data is retained and when it is deleted.</p>
+    </div>
+
+    <div class="card">
+        <h3>⚖️ Privacy</h3>
+        <p>Provide appropriate notice, institutional approval and legal review.</p>
+    </div>
+
+    <div class="card">
+        <h3>🔄 Alternative Method</h3>
+        <p>Provide a non-biometric attendance option for students who need it.</p>
+    </div>
+</div>
+
+<div class="note">
+The design should be reviewed against India's Digital Personal
+Data Protection Act, 2023, applicable rules and institutional policies.
+Biometric processing requires particular care.
+</div>
+`,
+
+about: `
+<h3>About the Project</h3>
+
+<div class="card">
+    <h3>AttendIQ</h3>
+    <p>
+        Intelligent Face Recognition Based College Attendance
+        Management System
+    </p>
+    <p><strong>Tagline:</strong> Recognize. Record. Manage.</p>
+</div>
+
+<h3>Research Paper</h3>
+<p>
+AttendIQ: A Role-Aware, Face-Recognition-Based Attendance
+Management Architecture for Higher-Education Institutions
+</p>
+
+<h3>Project Authors</h3>
+<p><strong>Gusiri Krishna Kowshik</strong></p>
+<p>Roll Number: 24A31A44H7</p>
+
+<p><strong>Ruchitha Sai Rasoju</strong></p>
+<p>Roll Number: 24A31A44H7</p>
+
+<h3>Department</h3>
+<p>Computer Science and Engineering (Data Science)</p>
+
+<h3>Institution</h3>
+<p>PRAGATI ENGINEERING COLLEGE</p>
+
+<h3>Corresponding Author</h3>
+<p>gusirikrishnakowshik@gmail.com</p>
+
+<p>Additional Email: ruchithasai.r188@gmail.com</p>
+
+<div class="note">
+This presentation describes a proposed system architecture
+and illustrative workflows. It does not claim measured
+performance or completed deployment.
+</div>
+
+<h2 style="text-align:center;color:var(--cyan);margin-top:35px;">
+Thank You!
+</h2>
+`
+
+};
+
+function openPage(page) {
+
+    const modal = document.getElementById("modal");
+    const body = document.getElementById("modalBody");
+    const title = document.getElementById("modalTitle");
+
+    const titles = {
+        problem: "The Problem",
+        solution: "Our Solution",
+        attendance: "Take Attendance",
+        face: "Face Recognition",
+        faceflow: "Face Recognition Flowchart",
+        individual: "Individual Attendance",
+        individualflow: "Individual Attendance Flowchart",
+        dashboards: "Role-Based Dashboards",
+        teacher: "Teacher Dashboard",
+        classteacher: "Class Teacher Dashboard",
+        hod: "HOD Dashboard",
+        admin: "College Admin Dashboard",
+        architecture: "System Architecture",
+        reports: "Attendance Reports",
+        security: "Security and Privacy",
+        about: "About AttendIQ"
+    };
+
+    title.textContent = titles[page] || "AttendIQ";
+    body.innerHTML = pages[page] || "<p>Content unavailable.</p>";
+
+    modal.classList.add("active");
+    modal.scrollTop = 0;
+}
+
+function closePage() {
+    document.getElementById("modal").classList.remove("active");
+}
+
+document.getElementById("modal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closePage();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closePage();
+    }
+});
+
+/* Illustrative student data for the individual-search demonstration */
+
+const students = [
+    {
+        name: "Aarav Kumar",
+        roll: "24A31A4401",
+        section: "CSE-DS-A"
+    },
+    {
+        name: "Ananya Sharma",
+        roll: "24A31A4402",
+        section: "CSE-DS-A"
+    },
+    {
+        name: "Rahul Reddy",
+        roll: "24A31A4403",
+        section: "CSE-DS-A"
+    },
+    {
+        name: "Priya Singh",
+        roll: "24A31A4404",
+        section: "CSE-DS-B"
+    },
+    {
+        name: "Kiran Kumar",
+        roll: "24A31A4405",
+        section: "CSE-DS-B"
+    }
+];
+
+function searchStudent() {
+
+    const search = document.getElementById("studentSearch").value
+        .trim().toLowerCase();
+
+    const section = document.getElementById("section").value;
+    const results = document.getElementById("searchResults");
+
+    if (!search) {
+        results.innerHTML = "<p>Please enter a name or roll number.</p>";
+        return;
+    }
+
+    const matches = students.filter(student =>
+        student.section === section &&
+        (
+            student.name.toLowerCase().includes(search) ||
+            student.roll.toLowerCase().includes(search)
+        )
+    );
+
+    if (matches.length === 0) {
+        results.innerHTML = "<p>No matching student found in this section.</p>";
+        return;
+    }
+
+    results.innerHTML = `
+        <h3>Matching Students</h3>
+        ${matches.map((student, index) => `
+            <div class="card">
+                <h3>${student.name}</h3>
+                <p>Roll Number: ${student.roll}</p>
+                <p>Section: ${student.section}</p>
+                <button class="action-btn"
+                    onclick="confirmDemo('${student.roll}')">
+                    Select Student
+                </button>
+            </div>
+        `).join("")}
+    `;
+}
+
+function confirmDemo(roll) {
+
+    alert(
+        "Illustrative demonstration only.\n\n" +
+        "Selected student: " + roll +
+        "\n\nA real system would require teacher confirmation " +
+        "and backend authorization before saving attendance."
+    );
+}
+
+</script>
+
+</body>
+</html>
